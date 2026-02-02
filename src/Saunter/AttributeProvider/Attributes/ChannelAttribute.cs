@@ -53,8 +53,8 @@ namespace Saunter.AttributeProvider.Attributes
         /// <exception cref="ArgumentNullException">if any of the passed types is null</exception>
         public ChannelAttribute(Type resolverType, Type messageType)
         {
-            ArgumentNullException.ThrowIfNull(nameof(resolverType));
-            ArgumentNullException.ThrowIfNull(nameof(messageType));
+            ArgumentNullException.ThrowIfNull(resolverType);
+            ArgumentNullException.ThrowIfNull(messageType);
 
             IChannelResolver resolver = Activator.CreateInstance(resolverType, messageType) as IChannelResolver
                 ?? throw new ArgumentException("resolverType must implement IChannelResolver", nameof(resolverType));
